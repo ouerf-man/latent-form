@@ -310,11 +310,13 @@ export function createArt(canvas,paused){
     canvas.width=canvas.height=Math.min(2160,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)));
     refresh();
   }).observe(canvas);
-  document.addEventListener('pointermove',e=>{
+  function scatter(e){
     const r=canvas.getBoundingClientRect();
     s.pointer=[(e.clientX-r.left)/r.width*1.4-.2,(e.clientY-r.top)/r.height*1.4-.2];
     over=performance.now();
-  });
+  }
+  document.addEventListener('pointermove',scatter);
+  document.addEventListener('pointerdown',scatter);
   async function change(id,palette=0){
     const revision=++request;
     if(images[id])await images[id].decode();

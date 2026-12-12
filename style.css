@@ -4,8 +4,8 @@
 @font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
 *{box-sizing:border-box}
 :root{--paper:#f8f7f2;--ink:#181816;--accent:#ec4526;--line:#1c1b173a;--margin:4.6vw;--side:min(57vw,84svh);--serif:SerifArt,'Times New Roman',serif}
-html{overflow:hidden}
-body{margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:450 16px Inter,Arial,sans-serif;transition:background .7s,color .7s;touch-action:pan-y;overscroll-behavior:none}
+html{overflow:hidden;touch-action:pinch-zoom}
+body{margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:450 16px Inter,Arial,sans-serif;transition:background .7s,color .7s;touch-action:pinch-zoom;overscroll-behavior:none}
 body[data-palette="1"]{--accent:#ff672a;--paper:#e1eaf5;--ink:#133688}
 body[data-palette="2"]{--accent:#e79533;--paper:#f8e4eb;--ink:#682547}
 #paper{position:fixed;inset:0;background:url(grain.png);opacity:.031;pointer-events:none;z-index:8;mix-blend-mode:multiply}
@@ -84,7 +84,7 @@ blockquote{min-height:4.6em}
 .code{display:grid;gap:1em;width:90%;margin-top:4svh;font:clamp(14px,1.1vw,20px) Mono,monospace}
 output{color:var(--accent)}
 input{width:100%;margin:0 0 1em;accent-color:var(--accent);cursor:ew-resize}
-dialog{background:var(--paper);color:var(--ink);border:0;max-width:min(570px,94vw);max-height:92svh;padding:clamp(28px,4vw,64px);overscroll-behavior:contain}
+dialog{touch-action:pan-y pinch-zoom;background:var(--paper);color:var(--ink);border:0;max-width:min(570px,94vw);max-height:92svh;padding:clamp(28px,4vw,64px);overscroll-behavior:contain}
 dialog::backdrop{background:#18181658;backdrop-filter:blur(9px)}
 dialog h2{font-size:clamp(60px,6vw,88px);margin:.35em 0}
 dialog p,.guide{font-size:15px;margin:1em 0;max-width:none}
@@ -212,3 +212,7 @@ section:focus{outline:none}
 @media(max-width:500px){
  #motion,#tour{padding:.8em 1em;font-size:12px}
 }
+body{position:fixed;inset:0;overflow:clip}
+dialog h2 br{display:block}
+dialog h2{font-size:clamp(42px,min(14vw,9svh),86px)}
+@media(max-width:450px){dialog{padding:30px 21px}dialog p{font-size:14px}.guide span{font-size:11px}.guide{font-size:12px}}

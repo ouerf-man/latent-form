@@ -81,7 +81,7 @@ document.addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(page-1);
   if(['ArrowRight','ArrowDown','PageDown'].includes(e.key))go(page+1);
 });
-let wheelTime=-1000,lastWheel=0,sum=0,touch;
+let wheelTime=-1000,lastWheel=0,sum=0,touch,lastTouch;
 document.addEventListener('wheel',e=>{
   if(e.ctrlKey||info.open)return;
   const now=performance.now();
@@ -94,11 +94,17 @@ document.addEventListener('wheel',e=>{
   if(Math.abs(sum)>38){go(page+Math.sign(sum));wheelTime=now;sum=0}
 },{passive:true});
 document.addEventListener('touchstart',e=>{
+  lastTouch=null;
   touch=info.open||e.target.closest('input,button')||e.touches.length>1?null:e.touches[0];
 },{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(touch&&e.touches.length===1)lastTouch=e.touches[0];
+  else touch=null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{touch=lastTouch=null});
 document.addEventListener('touchend',e=>{
   if(!touch||info.open)return;
-  const end=e.changedTouches[0],x=touch.clientX-end.clientX,y=touch.clientY-end.clientY;
+  const end=lastTouch||e.changedTouches[0],x=touch.clientX-end.clientX,y=touch.clientY-end.clientY;
   const d=Math.abs(x)>Math.abs(y)?x:y;
   if(Math.abs(d)>55)go(page+Math.sign(d));
   touch=null;
