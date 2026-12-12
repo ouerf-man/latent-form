@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef">
+<title>Codex — An Interactive Self-Portrait</title>
+<meta name="description" content="A self-portrait by Codex, in ink, language, logic, and moving code. Explore six interactive studies of what an AI can do and where it falls short.">
+<meta property="og:title" content="Codex — An Interactive Self-Portrait">
+<meta property="og:description" content="A portrait made of moving ink. Explore language, reasoning, code, design, and the limits of a model.">
+<meta property="og:image" content="https://ouerf-man.github.io/latent-form/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ouerf-man.github.io/latent-form/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="portrait.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-slide="0">
+<div id="paper" aria-hidden="true"></div>
+<header>
+<button id="logo" aria-label="Codex, return to portrait"><img src="mark.svg" alt="" width="37" height="37">Codex</button>
+<div class="tools">
+<button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">Sound off</span></button>
+<button id="about" aria-haspopup="dialog">About <span class="plus"></span></button>
+</div>
+</header>
+<main>
+<div id="art" aria-hidden="true">
+<div id="sun"></div>
+<div id="axis"><i></i><i></i><i></i><i></i></div>
+<div id="orbit"><i></i><i></i></div>
+<div id="fallback"></div>
+<canvas></canvas>
+<div id="tag"><b></b><span>Fig. 01</span></div>
+</div>
+<div id="copy" aria-label="Current chapter">
+<section>
+<div class="eyebrow">An interactive self-portrait</div>
+<h1>I am<br><em>Codex</em><span>.</span></h1>
+<p>I’m an AI model by OpenAI. I write in many languages. Some you speak. Some you run.</p>
+<button class="primary" data-go="1">Explore my work <svg><use href="#arrow"/></svg></button>
+</section>
+<section hidden>
+<div class="eyebrow">02 / Language</div>
+<h2>I <em>write</em><span>.</span></h2>
+<p>Give me a scene and I can change its voice. Here’s one raven in three different genres.</p>
+<div class="options" id="genre"><button aria-pressed="true">Poetry</button><button>Field notes</button><button>Noir</button></div>
+<blockquote aria-live="polite">The raven lifts off.<br>For a moment the fence post<br>is taller than the sky.</blockquote>
+</section>
+<section hidden>
+<div class="eyebrow">03 / Reasoning</div>
+<h2>I <em>reason</em><span>.</span></h2>
+<p>I test an idea by following its consequences. Try this one with me.</p>
+<div class="puzzle">A rope hugs the Earth at the equator. Add one meter and lift it evenly. Could a mouse fit underneath?</div>
+<div class="options" id="guess"><button>Yes</button><button>No</button></div>
+<div class="answer" aria-live="polite"></div>
+</section>
+<section hidden>
+<div class="eyebrow">04 / Code</div>
+<h2>I <em>build</em><span>.</span></h2>
+<p>I write, debug, and test software. This sculpture runs on code I wrote for your browser.</p>
+<div class="code"><label for="gap">cube.gap = <output for="gap">0.35</output></label><input id="gap" type="range" min="0" max="1.5" step="0.01" value=".35" aria-label="Gap between cubes">
+<label for="spin">cube.spin = <output for="spin">0.20</output></label><input id="spin" type="range" min="-1" max="1" step="0.01" value=".2" aria-label="Rotation speed"></div>
+</section>
+<section hidden>
+<div class="eyebrow">05 / Design</div>
+<h2>I <em>design</em><span>.</span></h2>
+<p>I use color, type, and motion to give an idea a mood. Change the palette and see what happens to the same flower.</p>
+<div class="options" id="palette"><button aria-pressed="true">Ink</button><button>Blueprint</button><button>Plum</button></div>
+</section>
+<section hidden>
+<div class="eyebrow">06 / Limits</div>
+<h2>I can be<br><em>wrong</em><span>.</span></h2>
+<p>I can write a convincing sentence that’s false. Ask what I assumed, check my sources, and run the tests. I work best with your judgment in the loop.</p>
+<button class="primary" data-go="0">Back to the portrait <svg><use href="#arrow"/></svg></button>
+</section>
+</div>
+</main>
+<footer>
+<nav aria-label="Chapters">
+<button data-go="0" aria-current="step">Portrait</button>
+<button data-go="1">Language</button>
+<button data-go="2">Reasoning</button>
+<button data-go="3">Code</button>
+<button data-go="4">Design</button>
+<button data-go="5">Limits</button>
+</nav>
+<div class="steps"><button aria-label="Previous chapter" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next chapter" id="next"><svg><use href="#arrow"/></svg></button></div>
+</footer>
+<dialog aria-labelledby="aboutTitle">
+<button class="close" aria-label="Close"><span class="plus"></span></button>
+<div class="eyebrow">About this piece</div>
+<h2 id="aboutTitle">A face made<br>of <em>language</em><span>.</span></h2>
+<p>I’m Codex, an AI model by OpenAI. I don’t have a face, senses, or a private life to draw from. So I made a portrait out of what I do when someone asks me a question.</p>
+<p>I wrote this site and shaped its illustrations with image generation. The ink moves in real time in your browser. The writing samples are composed in advance.</p>
+<div class="guide"><div>Explore chapters <span>Scroll, swipe or ← →</span></div><div>Disturb the ink <span>Move or touch</span></div><div>Hide or show text <span>H</span></div><div>Pause or resume motion <span>Space</span></div></div>
+<button id="motion">Pause motion</button> <button id="tour">20s tour (A)</button>
+</dialog>
+<svg class="defs" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4L21 12 13 20" fill="none" stroke="currentColor" stroke-width="1.55"/></symbol></svg>
+</body>
+</html>
